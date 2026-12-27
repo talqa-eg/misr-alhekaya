@@ -1,0 +1,69 @@
+<!doctype html>
+<html lang="ar" dir="rtl" data-lang="ar">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>سينماتيك: بناء الهرم — مصر الحكاية</title>
+<meta name="description" content="سينماتيك تفاعلية عن بناء الهرم الأكبر: خمس مشاهد، اختيارات، نسخة للأطفال وأخرى للباحثين، بصوت عربي وترجمة مكتوبة.">
+<meta name="theme-color" content="#0C0906">
+<link rel="stylesheet" href="../../assets/css/style.css">
+<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'%3E%3Crect width='32' height='32' fill='%230F3A4A'/%3E%3Cpath d='M16 6 27 26H5z' fill='%23D3AC68'/%3E%3C/svg%3E">
+</head>
+<body class="cine" data-mode="kid">
+<a class="skip" href="#cine-main"><span data-l="ar">تخطَّ إلى المشهد</span><span data-l="en">Skip to the scene</span></a>
+
+<div class="cine-wrap" id="cine-main">
+  <div class="cine-top">
+    <div class="cine-top__title">
+      <span data-l="ar">سينماتيك: بناء الهرم</span><span data-l="en">Cinematic: building the pyramid</span>
+      <span data-l="ar">الجيزة، حوالي 2560 ق.م · نموذج</span><span data-l="en">Giza, c. 2560 BCE · prototype</span>
+    </div>
+    <div class="cine-top__right">
+      <span class="cine-btn" dir="ltr" aria-live="polite" data-counter style="cursor:default">1 / 5</span>
+      <button class="cine-btn" data-mode-btn="kid" aria-pressed="true"><span data-l="ar">صغير</span><span data-l="en">Kid</span></button>
+      <button class="cine-btn" data-mode-btn="researcher" aria-pressed="false"><span data-l="ar">باحث</span><span data-l="en">Researcher</span></button>
+      <button class="cine-btn" data-lang-btn="ar" aria-pressed="true">ع</button>
+      <button class="cine-btn" data-lang-btn="en" aria-pressed="false">EN</button>
+      <a class="cine-btn" href="../../asr/"><span data-l="ar">خروج</span><span data-l="en">Exit</span></a>
+    </div>
+  </div>
+
+  <div class="cine-stage cine-bars" data-cine-stage>
+    <div class="cine-panel" data-panel role="dialog" aria-modal="false" aria-label="تفاصيل">
+      <button class="cine-btn cine-panel__close" data-close aria-label="إغلاق">✕</button>
+      <div data-panel-body></div>
+    </div>
+    <div class="cine-end" data-end></div>
+  </div>
+
+  <div class="cine-bottom">
+    <div class="cine-subs" data-subs aria-live="polite"></div>
+    <div class="cine-controls">
+      <button class="cine-btn" data-play aria-pressed="false">
+        <svg viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M8 5v14l11-7z"/></svg>
+        <span data-l="ar">تشغيل</span><span data-l="en">Play</span>
+      </button>
+      <button class="cine-btn" data-mute aria-pressed="false">
+        <svg viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M4 9v6h4l5 4V5L8 9H4zm12.5 3a4.5 4.5 0 0 0-2.5-4v8a4.5 4.5 0 0 0 2.5-4z"/></svg>
+        <span data-l="ar">اكتم</span><span data-l="en">Mute</span>
+      </button>
+      <button class="cine-btn" data-subs-btn aria-pressed="true">
+        <svg viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M3 5h18v14H3z" fill="none" stroke="currentColor" stroke-width="1.6"/><path d="M7 14h4M13 14h4" stroke="currentColor" stroke-width="1.6"/></svg>
+        <span data-l="ar">ترجمة</span><span data-l="en">Subtitles</span>
+      </button>
+      <button class="cine-btn" data-facts>
+        <svg viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M12 2 2 7l10 5 10-5-10-5zm0 7.5L4.6 6 12 2.5 19.4 6 12 9.5zM2 12l10 5 10-5v5l-10 5-10-5v-5z"/></svg>
+        <span data-l="ar">المؤكد / المختلف عليه</span><span data-l="en">Confirmed / disputed</span>
+      </button>
+      <div class="cine-progress" data-progress role="group" aria-label="المشاهد"></div>
+      <button class="cine-btn" data-skip>
+        <span data-l="ar">تخطي</span><span data-l="en">Skip</span>
+        <svg viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M6 5l9 7-9 7zM17 5h2v14h-2z"/></svg>
+      </button>
+    </div>
+  </div>
+</div>
+
+<script type="module" src="../../assets/js/cinematic.js"></script>
+</body>
+</html>
