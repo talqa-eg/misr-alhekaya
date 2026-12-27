@@ -68,7 +68,7 @@ p{margin:0 0 1em}
 .hero{position:relative;overflow:hidden;padding:0 0 4rem;isolation:isolate}
 .hero__stage{position:relative;min-height:clamp(520px,78vh,760px);display:flex;align-items:flex-end;overflow:hidden}
 .hero__sky{position:absolute;inset:0;background:linear-gradient(180deg,#EFE1C4 0%,#E3CDA4 42%,#D9C39B 62%,#CBB08A 100%)}
-.hero__img{position:absolute;inset:-6% -4% auto -4%;height:112%;width:108%;object-fit:cover;object-position:50% 58%;
+.hero__img{position:absolute;inset:-4% -4% auto -4%;height:108%;width:108%;object-fit:cover;object-position:50% 46%;
   filter:saturate(1.05) contrast(1.06) brightness(1.02);
   transform:translate3d(calc(var(--px,0) * 6px), calc(var(--py,0) * 5px),0) scale(1.02);
   transition:transform .5s var(--ease)}
@@ -324,3 +324,5 @@ body.cine{background:#0C0906;color:#F3EAD8}
 /* language switching */
 html[data-lang="ar"] [data-l="en"]{display:none !important}
 html[data-lang="en"] [data-l="ar"]{display:none !important}
+
+@media (max-width:520px){.tools .pill-btn[data-mode-btn]{display:none}}
