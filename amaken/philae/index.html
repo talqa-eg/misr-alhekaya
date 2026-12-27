@@ -152,7 +152,7 @@ document.addEventListener('click', e => {
 document.getElementById('load3d').addEventListener('click', async () => {
   if (loaded) return; loaded = true;
   document.querySelector('.stage3d__load')?.remove();
-  const fb=document.querySelector('.stage3d__fallback'); if(fb) fb.style.display='none';
+  setTimeout(() => { const fb=document.querySelector('.stage3d__fallback'); if(fb && stage.querySelector('canvas')) fb.style.display='none'; }, 700);
   try { await mount(stage, pois, openPoi); } catch (err) {}
 });
 renderList();

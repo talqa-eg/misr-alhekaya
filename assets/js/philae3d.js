@@ -6,6 +6,8 @@ export async function mount(stage, pois, onPick) {
   renderer.setSize(W(), H());
   renderer.domElement.setAttribute('role', 'img');
   renderer.domElement.setAttribute('aria-label', 'مجسم ثلاثي الأبعاد لمعبد فيلة، اسحب لتدوير المشهد');
+  renderer.domElement.style.opacity = '0';
+  renderer.domElement.style.transition = 'opacity .4s ease';
   stage.appendChild(renderer.domElement);
 
   const scene = new THREE.Scene();
@@ -98,4 +100,5 @@ export async function mount(stage, pois, onPick) {
     requestAnimationFrame(frame);
   }
   requestAnimationFrame(frame);
+  setTimeout(() => { renderer.domElement.style.opacity = '1'; stage.classList.add('is-3d'); }, 400);
 }
