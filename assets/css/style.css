@@ -145,7 +145,7 @@ p{margin:0 0 1em}
 .stage3d canvas{display:block;width:100%;height:100%;cursor:grab;position:absolute;inset:0;z-index:2}
 .stage3d canvas:active{cursor:grabbing}
 .stage3d__fallback{position:absolute;inset:0;width:100%;height:100%;object-fit:cover}
-.stage3d__label{position:absolute;transform:translate(-50%,-50%);pointer-events:none;
+.stage3d__label{position:absolute;z-index:3;transform:translate(-50%,-50%);pointer-events:auto;
   background:#fff;color:var(--nile);border:1px solid var(--line-2);padding:.15rem .45rem;
   font-size:.75rem;font-weight:700;white-space:nowrap;border-radius:5px;opacity:0;transition:opacity .2s;box-shadow:var(--shadow)}
 .stage3d__hint{position:absolute;inset-inline-start:.8rem;bottom:.8rem;background:rgba(22,33,31,.85);color:#fff;

@@ -97,7 +97,7 @@
 <button class="mode-badge" type="button" data-mode-btn="researcher"><span data-l="ar">الوضع الحالي:</span><span data-l="en">Mode:</span> <b data-mode-label>مستكشف صغير</b></button>
 <script type="module" src="../../assets/js/app.js"></script>
 <script type="module">
-import { mount } from '../../assets/js/philae3d.js?v=4';
+import { mount } from '../../assets/js/philae3d.js?v=7';
 const root = document.documentElement;
 const L = () => root.dataset.lang || 'ar';
 const M = () => document.body.dataset.mode === 'researcher' ? 'researcher' : 'kid';
@@ -155,7 +155,6 @@ document.getElementById('load3d').addEventListener('click', async () => {
   const fb = document.querySelector('.stage3d__fallback');
   try {
     await mount(stage, pois, openPoi);
-    setTimeout(() => { if (fb && stage.dataset.frames === '1') fb.style.display = 'none'; }, 500);
   } catch (err) {
     if (fb) fb.style.display = '';
     stage.querySelectorAll('canvas').forEach(c => c.remove());

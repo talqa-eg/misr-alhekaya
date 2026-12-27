@@ -14,8 +14,8 @@ export async function mount(stage, pois, onPick) {
   scene.background = new THREE.Color(0xDCE9EA);
   scene.fog = new THREE.Fog(0xDCE9EA, 60, 130);
   const cam = new THREE.PerspectiveCamera(34, W() / H(), 0.1, 400);
-  const target = new THREE.Vector3(0, 3, 0);
-  let theta = -1.0, phi = 1.02, dist = 46;
+  const target = new THREE.Vector3(0, 4.5, 0);
+  let theta = -1.15, phi = 1.06, dist = 54;
 
   scene.add(new THREE.HemisphereLight(0xF3FAFA, 0xBFAE86, 1.5));
   scene.add(new THREE.AmbientLight(0xFFF3DC, 0.4));
@@ -63,7 +63,7 @@ export async function mount(stage, pois, onPick) {
     const node = document.createElement('button');
     node.className = 'stage3d__label poi';
     node.type = 'button';
-    node.textContent = p.short;
+    node.textContent = (document.documentElement.dataset.lang === 'en' ? p.short.en : p.short.ar) || p.short.ar;
     node.addEventListener('click', () => onPick(p.id));
     stage.appendChild(node);
     return { ...p, node, v: new THREE.Vector3().fromArray(p.p) };
@@ -97,9 +97,12 @@ export async function mount(stage, pois, onPick) {
       l.node.style.top = ((-v.y * .5 + .5) * H()) + 'px';
     });
     renderer.render(scene, cam);
-    if (!stage.dataset.frames) stage.dataset.frames = '1';
+    if (!stage.dataset.frames) {
+      stage.dataset.frames = '1';
+      renderer.domElement.style.opacity = '1';
+      const fb = stage.querySelector('.stage3d__fallback'); if (fb) fb.remove();
+    }
     requestAnimationFrame(frame);
   }
   requestAnimationFrame(frame);
-  setTimeout(() => { renderer.domElement.style.opacity = '1'; stage.classList.add('is-3d'); }, 400);
 }
