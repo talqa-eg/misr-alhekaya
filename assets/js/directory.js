@@ -30,7 +30,7 @@ function render() {
       : `<span class="status status--soon">${L() === 'en' ? 'In progress' : 'قيد التنفيذ'}</span>`;
     const media = s.img
       ? `<div class="card__media"><img src="${BASE}assets/img/${s.img}-800.webp" alt="${s.name[L()] || s.name.ar}" loading="lazy"></div>`
-      : `<div class="card__media card__media--plain"><span>${typeName(s.type)}</span></div>`;
+      : `<div class="card__media card__media--plain"><b>${typeName(s.type)}</b><small>${L()==='en'?'Photo: needs review':'صورة الموقع: يحتاج مراجعة'}</small></div>`;
     const body = `<div class="card__body"><h3>${s.name[L()] || s.name.ar}</h3>
         <p class="site-meta">${govName(s.gov)} · ${s.area[L()] || s.area.ar} · ${eraName(s.era)}</p>
         <p>${s.why[L()] || s.why.ar}</p><div class="card__foot">${tag}</div></div>`;
