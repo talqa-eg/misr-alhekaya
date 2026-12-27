@@ -4,6 +4,7 @@ const root = document.documentElement;
 const L = () => root.dataset.lang || 'ar';
 const M = () => document.body.dataset.mode === 'researcher' ? 'researcher' : 'kids';
 const t = (o) => (o && (o[L()] || o.ar)) || '';
+const narr = (s) => (L() === 'en' ? (s.sub && s.sub.en && s.sub.en[M()]) : s.narration[M()]) || '';
 
 const els = {
   stage: document.querySelector('[data-cine-stage]'),
@@ -82,7 +83,7 @@ function showScene() {
   const s = scenes[state.i];
   document.querySelectorAll('.cine-scene').forEach((el, i) => el.classList.toggle('is-active', i === state.i));
   markProgress();
-  const narration = t(s.narration);
+  const narration = narr(s);
   const lines = splitSubs(narration);
   let li = 0;
   setSubs(state.subsOn ? lines[0] : '');
@@ -289,7 +290,7 @@ els.subsBtn?.addEventListener('click', () => {
   state.subsOn = !state.subsOn;
   els.subsBtn.setAttribute('aria-pressed', String(state.subsOn));
   if (!state.subsOn) setSubs('');
-  else setSubs(splitSubs(t(scenes[state.i].narration))[0]);
+  else setSubs(splitSubs(narr(scenes[state.i]))[0]);
 });
 els.skip?.addEventListener('click', () => { closePanel(); advance(); });
 els.progress?.addEventListener('click', e => {
