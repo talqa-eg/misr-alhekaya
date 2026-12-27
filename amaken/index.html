@@ -1,0 +1,66 @@
+<!doctype html>
+<html lang="ar" dir="rtl" data-lang="ar">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>الأماكن — دليل المواقع الأثرية المفتوحة للزيارة | مصر الحكاية</title>
+<meta name="description" content="دليل مواقع أثرية مصرية مفتوحة للزيارة، مقسّم بالمحافظة والعصر والنوع، وكل موقع بجملة تقول ليه يهم الزائر.">
+<meta name="theme-color" content="#0E4C5C">
+<link rel="stylesheet" href="../assets/css/style.css">
+<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'%3E%3Crect width='32' height='32' rx='6' fill='%230E4C5C'/%3E%3Cpath d='M16 7 26 25H6z' fill='%23F5D08A'/%3E%3C/svg%3E">
+</head>
+<body>
+<a class="skip" href="#main"><span data-l="ar">تخطَّ إلى المحتوى</span><span data-l="en">Skip to content</span></a>
+<header class="site-head">
+  <div class="wrap site-head__in">
+    <a class="brand" href="../"><svg class="brand__mark" viewBox="0 0 32 32" aria-hidden="true"><rect width="32" height="32" rx="6" fill="#0E4C5C"/><path d="M16 7 26 25H6z" fill="#F5D08A"/></svg>
+      <span data-l="ar">مصر الحكاية</span><span data-l="en">Misr al-Hekaya</span></a>
+    <nav class="head-nav">
+      <a href="./" aria-current="page" data-l="ar">الأماكن</a><a href="./" aria-current="page" data-l="en">Places</a>
+      <a href="../asr/" data-l="ar">العصور</a><a href="../asr/" data-l="en">Eras</a>
+      <a href="../asr/binaa-al-haram/" data-l="ar">السينماتيك</a><a href="../asr/binaa-al-haram/" data-l="en">Cinematic</a>
+      <a href="../khitta/" data-l="ar">الخطة</a><a href="../khitta/" data-l="en">Plan</a>
+    </nav>
+    <div class="tools">
+      <button class="pill-btn" data-lang-btn="ar" aria-pressed="true">ع</button>
+      <button class="pill-btn" data-lang-btn="en" aria-pressed="false">EN</button>
+      <button class="pill-btn" data-mode-btn="kid" aria-pressed="true"><span data-l="ar">صغير</span><span data-l="en">Kid</span></button>
+      <button class="pill-btn" data-mode-btn="researcher" aria-pressed="false"><span data-l="ar">باحث</span><span data-l="en">Researcher</span></button>
+    </div>
+  </div>
+</header>
+
+<main id="main">
+  <section class="page-head wrap">
+    <div class="crumbs"><a href="../"><span data-l="ar">الرئيسية</span><span data-l="en">Home</span></a><span>/</span><span data-l="ar">الأماكن</span><span data-l="en">Places</span></div>
+    <h1><span data-l="ar">دليل المواقع الأثرية المفتوحة للزيارة</span><span data-l="en">A guide to Egypt's open archaeological sites</span></h1>
+    <p class="lead" style="max-width:64ch"><span data-l="ar">دليل مبني على تقسيم الوزارة: المحافظة، وبعدها العصر، وبعدها نوع الموقع. كل كارت فيه جملة واحدة تقول ليه الموقع يهم الزائر، وحالة الزيارة. المواعيد والتذاكر مش مكتوبة إلا لو مصدرها واضح.</span>
+      <span data-l="en">Built on the ministry's own structure: governorate first, then era, then type of site. Every card says in one sentence why the site matters, plus its visiting status. Hours and ticket prices are only listed when the source is clear.</span></p>
+  </section>
+
+  <section class="sec" style="padding-top:1.6rem">
+    <div class="wrap">
+      <div class="filters" role="search">
+        <label class="field"><span data-l="ar">بحث</span><span data-l="en">Search</span><input id="q" type="search" autocomplete="off"></label>
+        <label class="field"><span data-l="ar">المحافظة</span><span data-l="en">Governorate</span><select id="f-gov"></select></label>
+        <label class="field"><span data-l="ar">العصر</span><span data-l="en">Era</span><select id="f-era"></select></label>
+        <label class="field"><span data-l="ar">النوع</span><span data-l="en">Type</span><select id="f-type"></select></label>
+      </div>
+      <p class="small" id="count" style="margin:.8rem 0 1.2rem"></p>
+      <div class="cards" id="grid"></div>
+      <p class="small" id="visit-note" style="margin-top:1.4rem"></p>
+    </div>
+  </section>
+</main>
+
+<footer class="site-foot">
+  <div class="wrap"><div class="foot-note" style="margin-top:0;border-top:none;padding-top:0">
+    <span>© <span data-year>2026</span> <span data-l="ar">مصر الحكاية</span><span data-l="en">Misr al-Hekaya</span></span>
+    <span><a href="../"><span data-l="ar">الرئيسية</span><span data-l="en">Home</span></a> · <a href="../khitta/"><span data-l="ar">المصادر</span><span data-l="en">Sources</span></a></span>
+  </div></div>
+</footer>
+<button class="mode-badge" type="button" data-mode-btn="researcher"><span data-l="ar">الوضع الحالي:</span><span data-l="en">Mode:</span> <b data-mode-label>مستكشف صغير</b></button>
+<script type="module" src="../assets/js/app.js"></script>
+<script type="module" src="../assets/js/directory.js"></script>
+</body>
+</html>
