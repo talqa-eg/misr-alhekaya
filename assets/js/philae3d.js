@@ -66,7 +66,7 @@ export async function mount(stage, pois, onPick) {
     node.textContent = p.short;
     node.addEventListener('click', () => onPick(p.id));
     stage.appendChild(node);
-    return { ...p, node };
+    return { ...p, node, v: new THREE.Vector3().fromArray(p.p) };
   });
 
   const resize = () => { renderer.setSize(W(), H()); cam.aspect = W() / H(); cam.updateProjectionMatrix(); };
@@ -91,12 +91,13 @@ export async function mount(stage, pois, onPick) {
       target.z + dist * Math.sin(phi) * Math.sin(theta));
     cam.lookAt(target);
     labels.forEach(l => {
-      const v = l.p.clone().project(cam);
+      const v = l.v.clone().project(cam);
       l.node.style.opacity = v.z < 1 ? '1' : '0';
       l.node.style.left = ((v.x * .5 + .5) * W()) + 'px';
       l.node.style.top = ((-v.y * .5 + .5) * H()) + 'px';
     });
     renderer.render(scene, cam);
+    if (!stage.dataset.frames) stage.dataset.frames = '1';
     requestAnimationFrame(frame);
   }
   requestAnimationFrame(frame);
