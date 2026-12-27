@@ -72,7 +72,13 @@ p{margin:0 0 1em}
 }
 .pill-btn:hover{background:var(--surface-2)}
 .pill-btn[aria-pressed="true"]{background:var(--nile);color:#fff;border-color:var(--nile)}
-@media (max-width:900px){.head-nav{display:none}}
+@media (max-width:900px){
+  .site-head__in{flex-wrap:wrap;row-gap:.2rem}
+  .head-nav{display:flex;order:3;width:100%;margin-inline-start:0;overflow-x:auto;gap:.15rem;
+    padding:.35rem 0 .35rem;border-top:1px solid var(--line);scrollbar-width:none}
+  .head-nav::-webkit-scrollbar{display:none}
+  .head-nav a{white-space:nowrap;font-size:.9rem;padding:.4rem .6rem}
+}
 @media (max-width:520px){.tools .pill-btn[data-mode-btn]{display:none}.site-head__in{min-height:60px}}
 
 /* ===== buttons ===== */
@@ -330,11 +336,12 @@ html[data-lang="en"] [data-l="ar"]{display:none !important}
 @media (max-width:600px){body{padding-bottom:4.2rem}.mode-badge{inset-inline:0;bottom:0;border-radius:0;border:none;border-top:2px solid var(--nile);justify-content:center;padding:.62rem .8rem;font-size:.85rem;box-shadow:0 -8px 20px -14px rgba(22,33,31,.45)}}
 
 /* directory */
-.filters{display:grid;grid-template-columns:1.4fr 1fr 1fr 1fr;gap:.8rem;background:#fff;border:1px solid var(--line);border-radius:var(--radius);padding:1rem}
+.filters{display:grid;grid-template-columns:1.4fr 1fr 1fr 1fr;gap:.8rem;min-width:0;background:#fff;border:1px solid var(--line);border-radius:var(--radius);padding:1rem}
 .field{display:flex;flex-direction:column;gap:.25rem;font-size:.85rem;font-weight:600;color:var(--ink-2)}
 .field input,.field select{font-family:inherit;font-size:.98rem;padding:.55rem .65rem;border:1.5px solid var(--line-2);border-radius:var(--radius-sm);background:#fff;color:var(--ink)}
 .field input:focus,.field select:focus{outline:3px solid var(--gold);outline-offset:1px}
 @media (max-width:820px){.filters{grid-template-columns:1fr 1fr}}
+@media (max-width:620px){.filters{grid-template-columns:1fr}.filters label,.filters select,.filters input{min-width:0;width:100%}}
 .site-meta{margin:0 0 .35rem!important;font-size:.85rem!important;color:var(--nile)!important;font-weight:600}
 .card__media--plain{display:flex;flex-direction:column;align-items:center;justify-content:center;gap:.45rem;padding:1rem;text-align:center;
   background:

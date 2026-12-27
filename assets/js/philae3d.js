@@ -63,6 +63,7 @@ export async function mount(stage, pois, onPick) {
     const node = document.createElement('button');
     node.className = 'stage3d__label poi';
     node.type = 'button';
+    node.style.zIndex = '3';
     node.textContent = (document.documentElement.dataset.lang === 'en' ? p.short.en : p.short.ar) || p.short.ar;
     node.addEventListener('click', () => onPick(p.id));
     stage.appendChild(node);
