@@ -150,7 +150,7 @@ p{margin:0 0 1em}
   font-size:.75rem;font-weight:700;white-space:nowrap;border-radius:5px;opacity:0;transition:opacity .2s;box-shadow:var(--shadow)}
 .stage3d__hint{position:absolute;inset-inline-start:.8rem;bottom:.8rem;background:rgba(22,33,31,.85);color:#fff;
   font-size:.8rem;padding:.3rem .65rem;border-radius:6px}
-.stage3d__load{position:absolute;inset:0;display:grid;place-items:center;background:var(--surface-2)}
+.stage3d__load{position:absolute;inset:0;display:grid;place-items:center;background:linear-gradient(180deg,rgba(243,234,219,.55),rgba(243,234,219,.8))}
 @media (max-width:900px){.plateau{grid-template-columns:1fr;gap:1.2rem}.stage3d{aspect-ratio:4/3}}
 
 /* ===== section cards ===== */
@@ -216,7 +216,8 @@ p{margin:0 0 1em}
 @media (max-width:600px){.mode-badge{font-size:.8rem;padding:.45rem .65rem}}
 
 /* ===== inner pages ===== */
-.page-head{padding:2.6rem 0 1.6rem;border-bottom:1px solid var(--line);background:#fff}
+.page-head{padding:2.6rem 0 1.6rem;border-bottom:1px solid var(--line);position:relative;background:transparent}
+.page-head::before{content:"";position:absolute;top:0;bottom:0;left:50%;width:100vw;margin-left:-50vw;background:#fff;z-index:-1}
 .page-head h1{margin:.4rem 0 .6rem}
 .crumbs{font-size:.88rem;color:var(--ink-3);display:flex;gap:.45rem;align-items:center;flex-wrap:wrap}
 .crumbs a{color:var(--nile)}

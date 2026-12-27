@@ -155,6 +155,7 @@ document.getElementById('load3d').addEventListener('click', async () => {
   try { await mount(stage, pois, openPoi); } catch (err) {}
 });
 renderList();
+if (location.hash === '#3d') setTimeout(() => document.getElementById('load3d').click(), 300);
 document.addEventListener('mh:lang', renderList);
 document.addEventListener('mh:mode', renderList);
 </script>
