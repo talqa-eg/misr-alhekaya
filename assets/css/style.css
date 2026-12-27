@@ -68,8 +68,8 @@ p{margin:0 0 1em}
 .hero{position:relative;overflow:hidden;padding:0 0 4rem;isolation:isolate}
 .hero__stage{position:relative;min-height:clamp(520px,78vh,760px);display:flex;align-items:flex-end;overflow:hidden}
 .hero__sky{position:absolute;inset:0;background:linear-gradient(180deg,#EFE1C4 0%,#E3CDA4 42%,#D9C39B 62%,#CBB08A 100%)}
-.hero__img{position:absolute;inset:-4% -4% auto -4%;height:108%;width:108%;object-fit:cover;object-position:50% 46%;
-  filter:saturate(1.05) contrast(1.06) brightness(1.02);
+.hero__img{position:absolute;inset:-4% -4% auto -4%;height:108%;width:108%;object-fit:cover;object-position:50% 64%;
+  filter:saturate(1.12) contrast(1.1) brightness(1.03) sepia(.12);
   transform:translate3d(calc(var(--px,0) * 6px), calc(var(--py,0) * 5px),0) scale(1.02);
   transition:transform .5s var(--ease)}
 .hero__veil{position:absolute;inset:0;
@@ -118,7 +118,7 @@ p{margin:0 0 1em}
 .sections{padding:4.5rem 0}
 .sections__head{display:flex;justify-content:space-between;align-items:flex-end;gap:2rem;margin-bottom:2.2rem}
 .sections__head h2{font-size:clamp(1.9rem,3.6vw,2.9rem)}
-.sect-grid{display:grid;grid-template-columns:repeat(6,1fr);gap:1.1rem}
+.sect-grid{display:grid;grid-template-columns:repeat(6,1fr);gap:1.1rem;align-items:stretch}
 .sect{position:relative;display:flex;flex-direction:column;justify-content:flex-end;min-height:230px;padding:1.3rem;
   text-decoration:none;border:1px solid rgba(30,24,17,.14);background:#fff;overflow:hidden;border-radius:var(--r);
   transition:transform .3s var(--ease),box-shadow .3s}

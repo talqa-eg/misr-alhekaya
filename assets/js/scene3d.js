@@ -14,11 +14,11 @@ export async function mount(stage) {
 
   const scene = new THREE.Scene();
   scene.background = new THREE.Color(0xE9D9B8);
-  scene.fog = new THREE.Fog(0xE9D9B8, 26, 62);
+  scene.fog = new THREE.Fog(0xE9D9B8, 55, 110);
 
-  const cam = new THREE.PerspectiveCamera(38, w / h, 0.1, 200);
-  const target = new THREE.Vector3(0, 1.2, 0);
-  let theta = -0.65, phi = 1.06, dist = 30;
+  const cam = new THREE.PerspectiveCamera(34, w / h, 0.1, 200);
+  const target = new THREE.Vector3(1.2, 1.6, -1.5);
+  let theta = -0.9, phi = 1.12, dist = 52;
 
   const hemi = new THREE.HemisphereLight(0xFFF3D6, 0xB59B6A, 1.15);
   scene.add(hemi);
