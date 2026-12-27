@@ -326,4 +326,4 @@ body.cine{background:#0B1110;color:#fff}
 html[data-lang="ar"] [data-l="en"]{display:none !important}
 html[data-lang="en"] [data-l="ar"]{display:none !important}
 
-@media (max-width:600px){body{padding-bottom:3.6rem}.mode-badge{font-size:.78rem;padding:.4rem .6rem;inset-inline-end:.6rem;bottom:.6rem}}
+@media (max-width:600px){body{padding-bottom:4.2rem}.mode-badge{inset-inline:0;bottom:0;border-radius:0;border:none;border-top:2px solid var(--nile);justify-content:center;padding:.62rem .8rem;font-size:.85rem;box-shadow:0 -8px 20px -14px rgba(22,33,31,.45)}}
