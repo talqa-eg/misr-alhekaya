@@ -75,6 +75,7 @@ if (stage) {
   const saveData = navigator.connection && navigator.connection.saveData;
   const load = async () => {
     stage.querySelector('.stage3d__load')?.remove();
+    const fb = stage.querySelector('.stage3d__fallback'); if (fb) fb.style.display = 'none';
     try {
       const mod = await import('./scene3d.js');
       mod.mount(stage);

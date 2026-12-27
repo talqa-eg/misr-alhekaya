@@ -151,7 +151,8 @@ document.addEventListener('click', e => {
 });
 document.getElementById('load3d').addEventListener('click', async () => {
   if (loaded) return; loaded = true;
-  document.querySelector('.stage3d__load').remove();
+  document.querySelector('.stage3d__load')?.remove();
+  const fb=document.querySelector('.stage3d__fallback'); if(fb) fb.style.display='none';
   try { await mount(stage, pois, openPoi); } catch (err) {}
 });
 renderList();
