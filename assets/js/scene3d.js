@@ -17,13 +17,14 @@ export async function mount(stage) {
   scene.fog = new THREE.Fog(0xE9D9B8, 55, 110);
 
   const cam = new THREE.PerspectiveCamera(34, w / h, 0.1, 200);
-  const target = new THREE.Vector3(1.2, 1.6, -1.5);
-  let theta = -0.9, phi = 1.12, dist = 52;
+  const target = new THREE.Vector3(0.5, 1.8, -1.0);
+  let theta = -1.15, phi = 1.05, dist = 46;
 
-  const hemi = new THREE.HemisphereLight(0xFFF3D6, 0xB59B6A, 1.15);
+  const hemi = new THREE.HemisphereLight(0xFFF3D6, 0xC9B48C, 1.6);
+  scene.add(new THREE.AmbientLight(0xFFEAC4, 0.45));
   scene.add(hemi);
-  const sun = new THREE.DirectionalLight(0xFFE2AE, 1.55);
-  sun.position.set(-14, 16, 10);
+  const sun = new THREE.DirectionalLight(0xFFE7BC, 1.25);
+  sun.position.set(8, 18, 16);
   scene.add(sun);
 
   const sandMat = new THREE.MeshStandardMaterial({ color: 0xD9C39B, roughness: 1, metalness: 0 });
@@ -31,8 +32,8 @@ export async function mount(stage) {
   ground.rotation.x = -Math.PI / 2;
   scene.add(ground);
 
-  const stoneMat = new THREE.MeshStandardMaterial({ color: 0xCBB489, roughness: .95, flatShading: true });
-  const capMat = new THREE.MeshStandardMaterial({ color: 0xE7DCC2, roughness: .9, flatShading: true });
+  const stoneMat = new THREE.MeshStandardMaterial({ color: 0xDCC9A2, roughness: .95, flatShading: true });
+  const capMat = new THREE.MeshStandardMaterial({ color: 0xF3EAD4, roughness: .9, flatShading: true });
 
   function pyramid(x, z, base, height, cap) {
     const g = new THREE.ConeGeometry(base / Math.SQRT2, height, 4, 1);
@@ -49,9 +50,9 @@ export async function mount(stage) {
     }
     return m;
   }
-  const khufu = pyramid(-4, -2, 7.6, 5.6, false);
-  pyramid(3.4, -4.4, 6.6, 5.0, true);
-  pyramid(8.6, -6.6, 3.4, 2.4, false);
+  pyramid(-7, -1, 7.6, 5.6, false);
+  pyramid(2.6, -5.2, 6.6, 5.0, true);
+  pyramid(10.4, -8.2, 3.4, 2.4, false);
 
   // sphinx block (simplified silhouette)
   const sph = new THREE.Group();
@@ -60,14 +61,14 @@ export async function mount(stage) {
   const head = new THREE.Mesh(new THREE.BoxGeometry(1.1, 1.0, 1.1), stoneMat);
   head.position.set(1.35, 1.5, 0);
   sph.add(body, head);
-  sph.position.set(-1.6, 0, 6.2);
+  sph.position.set(-4.2, 0, 6.6);
   sph.rotation.y = -0.5;
   scene.add(sph);
 
   const labels = [
-    { p: new THREE.Vector3(-4, 6.0, -2), ar: 'الهرم الأكبر', en: 'Great Pyramid' },
-    { p: new THREE.Vector3(3.4, 5.4, -4.4), ar: 'هرم خفرع', en: 'Khafre' },
-    { p: new THREE.Vector3(-1.2, 2.4, 6.2), ar: 'أبو الهول', en: 'Sphinx' }
+    { p: new THREE.Vector3(-7, 6.2, -1), ar: 'الهرم الأكبر', en: 'Great Pyramid' },
+    { p: new THREE.Vector3(2.6, 5.6, -5.2), ar: 'هرم خفرع', en: 'Khafre' },
+    { p: new THREE.Vector3(-3.6, 2.8, 6.6), ar: 'أبو الهول', en: 'Sphinx' }
   ].map(l => {
     const el = document.createElement('div');
     el.className = 'stage3d__label';
