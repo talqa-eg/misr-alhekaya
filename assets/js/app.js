@@ -1,6 +1,7 @@
 import { eras, sources } from './data.js';
 
 const root = document.documentElement;
+const BASE = new URL('../../', import.meta.url).href;
 const store = {
   get(k, d) { try { return localStorage.getItem(k) ?? d; } catch { return d; } },
   set(k, v) { try { localStorage.setItem(k, v); } catch {} }
@@ -78,7 +79,7 @@ if (stage) {
       const mod = await import('./scene3d.js');
       mod.mount(stage);
     } catch (err) {
-      stage.insertAdjacentHTML('beforeend', '<img class="stage3d__fallback" src="assets/img/giza-air-1600.jpg" alt="">');
+      stage.insertAdjacentHTML('beforeend', '<img class="stage3d__fallback" src="${BASE}assets/img/giza-air-1600.jpg" alt="">');
     }
   };
   if (!small && !saveData) {
@@ -113,7 +114,7 @@ function renderEras(lang) {
       : '';
     return `<article class="era" id="era-${e.id}">
       <div class="era__media">
-        <img src="../../assets/img/${e.img}-800.webp" srcset="../../assets/img/${e.img}-400.webp 400w, ../../assets/img/${e.img}-800.webp 800w, ../../assets/img/${e.img}-1600.webp 1600w"
+        <img src="${BASE}assets/img/${e.img}-800.webp" srcset="${BASE}assets/img/${e.img}-400.webp 400w, ${BASE}assets/img/${e.img}-800.webp 800w, ${BASE}assets/img/${e.img}-1600.webp 1600w"
              sizes="(max-width: 820px) 92vw, 46vw" alt="${e.name[lang] || e.name.ar}" loading="lazy" width="800" height="560">
         ${creditLine(e, lang)}
       </div>
