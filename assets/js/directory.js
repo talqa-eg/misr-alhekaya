@@ -34,7 +34,7 @@ function render() {
     const body = `<div class="card__body"><h3>${s.name[L()] || s.name.ar}</h3>
         <p class="site-meta">${govName(s.gov)} · ${s.area[L()] || s.area.ar} · ${eraName(s.era)}</p>
         <p>${s.why[L()] || s.why.ar}</p><div class="card__foot">${tag}</div></div>`;
-    return s.ready ? `<a class="card" href="philae/">${media}${body}</a>` : `<div class="card card--static">${media}${body}</div>`;
+    return s.ready ? `<a class="card" href="${s.id}/">${media}${body}</a>` : `<div class="card card--static">${media}${body}</div>`;
   }).join('');
 }
 ['#q', '#f-gov', '#f-era', '#f-type'].forEach(sel => {
