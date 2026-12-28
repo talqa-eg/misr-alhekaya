@@ -367,3 +367,4 @@ html[data-lang="en"] [data-l="ar"]{display:none !important}
 .poi-panel{background:#fff;border:1px solid var(--line);border-radius:var(--radius);padding:1.1rem 1.2rem;margin-top:1rem}
 .poi-panel h3{font-size:1.1rem;margin-bottom:.4rem}
 .stage3d__label.poi{pointer-events:auto;cursor:pointer;padding:.3rem .6rem;font-size:.82rem}
+@media (max-width:640px){.stage3d .stage3d__label.poi{font-size:.66rem;padding:.18rem .42rem;border-radius:4px}}

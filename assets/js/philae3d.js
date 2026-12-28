@@ -58,13 +58,13 @@ export async function mount(stage, pois, onPick) {
     ctx.fillStyle = '#2C7A89'; ctx.fillRect(0, 0, w, h);
     for (let i = 0; i < 90; i++) {
       const y = Math.random() * h;
-      ctx.strokeStyle = 'rgba(255,255,255,' + (.05 + Math.random() * .12).toFixed(3) + ')';
+      ctx.strokeStyle = 'rgba(255,255,255,' + (.03 + Math.random() * .07).toFixed(3) + ')';
       ctx.lineWidth = 1 + Math.random() * 1.6;
       ctx.beginPath(); ctx.moveTo(0, y);
       ctx.bezierCurveTo(w * .25, y + (Math.random() - .5) * 10, w * .6, y + (Math.random() - .5) * 10, w, y + (Math.random() - .5) * 6);
       ctx.stroke();
     }
-  }, [14, 14]);
+  }, [30, 30]);
 
   const skyTex = canvasTex(8, 256, (ctx, w, h) => {
     const g = ctx.createLinearGradient(0, 0, 0, h);
@@ -89,9 +89,9 @@ export async function mount(stage, pois, onPick) {
   scene.add(sky);
 
   const cam = new THREE.PerspectiveCamera(34, W() / H(), 0.5, 900);
-  const target = new THREE.Vector3(0, 8, 0);
+  const target = new THREE.Vector3(-1, 9, -2);
   const aspect0 = W() / H();
-  let theta = 0.82, phi = 1.17, dist = aspect0 < 1.5 ? 90 : 72;
+  let theta = 1.20, phi = 1.25, dist = aspect0 < 1.5 ? 66 : 88;
 
   scene.add(new THREE.HemisphereLight(0xCFE8EC, 0xC2A87E, 1.05));
   scene.add(new THREE.AmbientLight(0xFFF1D8, 0.30));
@@ -124,8 +124,8 @@ export async function mount(stage, pois, onPick) {
   scene.add(island, shore);
 
   // رصيف حجري من ناحية المية + درجات
-  const terrace = new THREE.Mesh(new THREE.BoxGeometry(28, .4, 36), stoneMat);
-  terrace.position.set(0, 1.76, -4);
+  const terrace = new THREE.Mesh(new THREE.BoxGeometry(36, .4, 34), stoneShade);
+  terrace.position.set(0, 1.76, 2);
   scene.add(terrace);
 
   function blob(x, z, w, d, y) {
@@ -148,25 +148,30 @@ export async function mount(stage, pois, onPick) {
 
   /* ---- الصرح الأول ---- */
   const pylon = new THREE.Group();
-  [-8.2, 8.2].forEach(x => {
-    const t = new THREE.Mesh(battered(9, 5.6, 7.6, 4.6, 16), stoneMat);
-    t.position.set(x, 8 + 1.6, 0); pylon.add(t);
-    const cornice = new THREE.Mesh(new THREE.BoxGeometry(8.4, 1.0, 5.4), stoneWarm);
-    cornice.position.set(x, 17.1, 0); pylon.add(cornice);
-    const band = new THREE.Mesh(new THREE.BoxGeometry(7.9, .45, 4.9), stoneShade);
-    band.position.set(x, 16.3, 0); pylon.add(band);
+  [-9.6, 9.6].forEach(x => {
+    const t = new THREE.Mesh(battered(11.4, 6.4, 9.9, 5.4, 15.5), stoneMat);
+    t.position.set(x, 7.75 + 1.6, 0); pylon.add(t);
+    const cornice = new THREE.Mesh(new THREE.BoxGeometry(10.9, 1.0, 6.1), stoneWarm);
+    cornice.position.set(x, 16.6, 0); pylon.add(cornice);
+    const band = new THREE.Mesh(new THREE.BoxGeometry(10.3, .45, 5.7), stoneShade);
+    band.position.set(x, 15.8, 0); pylon.add(band);
+    // شقوق أفقية خفيفة على الوش
+    for (let k = 1; k < 5; k++) {
+      const seam = new THREE.Mesh(new THREE.BoxGeometry(11.2, .12, 6.3), stoneShade);
+      seam.position.set(x, 1.6 + k * 3.0, 0); pylon.add(seam);
+    }
   });
   const gate = new THREE.Group();
-  const lintel = new THREE.Mesh(new THREE.BoxGeometry(7.4, 1.3, 5.4), stoneWarm);
-  lintel.position.set(0, 12.0, 0); gate.add(lintel);
-  const gateCap = new THREE.Mesh(new THREE.BoxGeometry(7.8, .7, 5.6), stoneMat);
-  gateCap.position.set(0, 13.1, 0); gate.add(gateCap);
-  [-2.9, 2.9].forEach(x => {
-    const jamb = new THREE.Mesh(new THREE.BoxGeometry(1.2, 10.4, 5.4), stoneShade);
-    jamb.position.set(x, 6.8, 0); gate.add(jamb);
+  const lintel = new THREE.Mesh(new THREE.BoxGeometry(7.8, 1.4, 6.2), stoneWarm);
+  lintel.position.set(0, 9.7, 0); gate.add(lintel);
+  const gateCap = new THREE.Mesh(new THREE.BoxGeometry(8.2, .6, 6.4), stoneMat);
+  gateCap.position.set(0, 10.7, 0); gate.add(gateCap);
+  [-3.0, 3.0].forEach(x => {
+    const jamb = new THREE.Mesh(new THREE.BoxGeometry(1.4, 8.0, 6.2), stoneShade);
+    jamb.position.set(x, 5.6, 0); gate.add(jamb);
   });
-  const opening = new THREE.Mesh(new THREE.BoxGeometry(4.3, 10.4, 1.0), darkMat);
-  opening.position.set(0, 6.8, 2.35); gate.add(opening);
+  const opening = new THREE.Mesh(new THREE.BoxGeometry(4.4, 8.0, 1.0), darkMat);
+  opening.position.set(0, 5.6, 2.9); gate.add(opening);
   gate.position.z = -1.1;
   pylon.add(gate);
   pylon.position.set(0, 0, 8);
@@ -189,28 +194,22 @@ export async function mount(stage, pois, onPick) {
     return g;
   }
   const colonnade = new THREE.Group();
-  for (let i = 0; i < 5; i++) {
-    const z = -1 - i * 3.2;
-    colonnade.add(column(-6.4, 1.6, z, colH, .8, stoneMat));
-    colonnade.add(column(6.4, 1.6, z, colH, .8, stoneMat));
-  }
-  [-6.4, 6.4].forEach(x => {
-    const arch = new THREE.Mesh(new THREE.BoxGeometry(2.0, .95, 14.2), stoneWarm);
-    arch.position.set(x, 1.6 + colH + 1.85, -7.4); colonnade.add(arch);
-    const arch2 = new THREE.Mesh(new THREE.BoxGeometry(1.7, .4, 13.8), stoneShade);
-    arch2.position.set(x, 1.6 + colH + 2.5, -7.4); colonnade.add(arch2);
-  });
-  for (let i = 0; i < 5; i++) {
-    const beam = new THREE.Mesh(new THREE.BoxGeometry(13.6, .75, 1.2), stoneMat);
-    beam.position.set(0, 1.6 + colH + 1.85, -1 - i * 3.2); colonnade.add(beam);
-  }
-  // كتل ساقطة بين الأعمدة
-  [[3.4, -4.2], [-3.8, -9.6]].forEach(([x, z]) => {
-    const b = new THREE.Mesh(new THREE.CylinderGeometry(.72, .72, 2.4, 12), stoneShade);
-    b.rotation.z = Math.PI / 2; b.rotation.y = .5; b.position.set(x, 2.3, z); colonnade.add(b);
+  const cX = 15.2, cZ = [18.5, 15, 11.5, 8];
+  cZ.forEach(z => colonnade.add(column(cX, 1.6, z, colH, .82, stoneMat)));
+  const arch = new THREE.Mesh(new THREE.BoxGeometry(2.1, 1.0, 13.2), stoneWarm);
+  arch.position.set(cX, 1.6 + colH + 1.9, 13.2); colonnade.add(arch);
+  const arch2 = new THREE.Mesh(new THREE.BoxGeometry(1.8, .4, 12.8), stoneShade);
+  arch2.position.set(cX, 1.6 + colH + 2.55, 13.2); colonnade.add(arch2);
+  // جدار خلفي منخفض يوضح إنها ممر مسقوف
+  const backWall = new THREE.Mesh(new THREE.BoxGeometry(.8, 5.2, 13.2), stoneMat);
+  backWall.position.set(cX + 2.6, 1.6 + 2.6, 13.2); colonnade.add(backWall);
+  // كتل ساقطة
+  [[12.6, 16], [13.4, 9.5]].forEach(([x, z]) => {
+    const b = new THREE.Mesh(new THREE.CylinderGeometry(.74, .74, 2.6, 12), stoneShade);
+    b.rotation.z = Math.PI / 2; b.rotation.y = .5; b.position.set(x, 2.4, z); colonnade.add(b);
   });
   scene.add(colonnade);
-  blob(0, -7, 20, 20);
+  blob(15.2, 13.2, 11, 18);
 
   /* ---- الصرح التاني والمعبد الداخلي ---- */
   const pylon2 = new THREE.Group();
@@ -275,7 +274,7 @@ export async function mount(stage, pois, onPick) {
         const f = new THREE.Mesh(new THREE.PlaneGeometry(3.2 * s, .8 * s), frondMat);
         f.position.y = h + .15;
         f.rotation.y = a;
-        f.rotation.x = (k ? .55 : -.55);
+        f.rotation.x = (k ? 1.05 : -.75);
         f.rotation.z = -0.35;
         f.position.x = Math.cos(a) * 1.3 * s;
         f.position.z = Math.sin(a) * 1.3 * s;

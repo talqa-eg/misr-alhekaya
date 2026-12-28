@@ -97,7 +97,7 @@
 <button class="mode-badge" type="button" data-mode-btn="researcher"><span data-l="ar">الوضع الحالي:</span><span data-l="en">Mode:</span> <b data-mode-label>مستكشف صغير</b></button>
 <script type="module" src="../../assets/js/app.js"></script>
 <script type="module">
-import { mount } from '../../assets/js/philae3d.js?v=20';
+import { mount } from '../../assets/js/philae3d.js?v=26';
 const root = document.documentElement;
 const L = () => root.dataset.lang || 'ar';
 const M = () => document.body.dataset.mode === 'researcher' ? 'researcher' : 'kid';
@@ -106,7 +106,7 @@ const pois = [
     title:{ar:'الصرح الكبير',en:'The great pylon'},
     body:{ kid:{ar:'ده باب المعبد الكبير. برجين عاليين وبينهم بوابة، وكانوا بيستقبلوا الناس اللي جايين يزوروا إيزيس.',en:'This is the temple gate: two tall towers with a doorway between them, welcoming people who came to visit Isis.'},
            researcher:{ar:'الصرح بُني في العهد البطلمي، وواجهته بنقوش لبطليموس الثاني عشر وهو بيقدم القرابين. البرجان مش زينة: كانوا بيمثلوا الأفق المقدس في الفكر المصري.',en:'The pylon was built in the Ptolemaic period, its face carved with Ptolemy XII making offerings. The twin towers stood for the sacred horizon in Egyptian thought.'} } },
-  { id:'colonnade', short:{ar:'صالة الأعمدة',en:'Colonnade'}, p:[9,14,-7],
+  { id:'colonnade', short:{ar:'صالة الأعمدة',en:'Colonnade'}, p:[15.2,13.4,13.2],
     title:{ar:'صالة الأعمدة',en:'The colonnade'},
     body:{ kid:{ar:'صف أعمدة طويل، سقفه اتكسر، بس الأعمدة نفسها لسه واقفة. تخيّل الناس بتمشي هنا وسط ضل طويل.',en:'A long row of columns. The roof fell, but the columns still stand. Imagine people walking here in long shadows.'},
            researcher:{ar:'الأعمدة من العهد البطلمي، وتيجانها مختلفة الشكل. سقف الصالة مبقاش موجود، وده اللي بيخليك تقرا حجم الفضاء الأصلي.',en:'Ptolemaic columns with varied capitals. The roof is gone, which is what lets you read the original scale of the hall.'} } },
