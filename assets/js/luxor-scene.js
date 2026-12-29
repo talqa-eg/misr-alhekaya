@@ -54,9 +54,9 @@ export async function mountKarnak(stage, pois, onPick) {
       // البحيرة المقدسة
       const lake = new THREE.Mesh(new THREE.BoxGeometry(22, .3, 18),
         new THREE.MeshStandardMaterial({ color: 0x3C7C89, roughness: .3, metalness: .1 }));
-      lake.position.set(22, 1.4, -6); scene.add(lake);
+      lake.position.set(22, 1.85, -6); scene.add(lake);
       const rim = new THREE.Mesh(new THREE.BoxGeometry(24, .6, 20), shade);
-      rim.position.set(22, 1.35, -6); scene.add(rim);
+      rim.position.set(22, 1.2, -6); scene.add(rim);
       // سور
       const wm = new THREE.MeshStandardMaterial({ color: 0xD8C199, roughness: 1 });
       [[70, 2, 0, -30], [2, 66, -34, 2], [2, 66, 34, 2]].forEach(([w, d, x, z]) => {
