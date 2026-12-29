@@ -132,7 +132,7 @@ export async function mount(stage, pois, onPick, spec = {}) {
   const darkMat = new THREE.MeshStandardMaterial({ color: 0x2A2419, roughness: 1 });
 
   const rockTex = canvasTex(256, 256, (ctx, w, h) => {
-    ctx.fillStyle = spec.rockBase || '#A98B63'; ctx.fillRect(0, 0, w, h);
+    ctx.fillStyle = spec.rockBase || '#C9AE84'; ctx.fillRect(0, 0, w, h);
     for (let i = 0; i < 34; i++) {
       const x = Math.random() * w, y = Math.random() * h, r = 12 + Math.random() * 46;
       const g = ctx.createRadialGradient(x, y, 1, x, y, r);
@@ -154,7 +154,7 @@ export async function mount(stage, pois, onPick, spec = {}) {
     grain(ctx, w, h, 3200, .13);
   }, [3, 3]);
 
-  const rockMats = [0xD2B78C, 0xC6A87E, 0xDCC49B, 0xB69877].map(c =>
+  const rockMats = [0xE3CFA9, 0xD8C09A, 0xEEDDBB, 0xCBB18C].map(c =>
     new THREE.MeshStandardMaterial({ map: rockTex, color: c, roughness: 1, metalness: 0, flatShading: true }));
 
   const mats = { sand: sandMat, stone: stoneMat, warm: stoneWarm, shade: stoneShade, dark: darkMat, rock: rockMats[0] };

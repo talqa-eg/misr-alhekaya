@@ -117,7 +117,7 @@ export async function mountValley(stage, pois, onPick) {
   return mount(stage, pois, onPick, {
     ...common, stone: '#DCC39A', sand: '#D9BE92',
     aria: 'مجسم ثلاثي الأبعاد لوادي الملوك، اسحب لتدوير المشهد',
-    camera: { target: [0, 10, -2], theta: 1.24, phi: 1.12, dist: 104, distMobile: 84 },
+    camera: { target: [0, 13, -2], theta: 1.24, phi: 1.16, dist: 122, distMobile: 96 },
     build({ THREE, scene, mats, blob, rock, recess }) {
       const { stone, warm, shade, dark } = mats;
       // الجبل: كتل صخرية بأكتاف وزوايا مختلفة، مش حيطة واحدة
@@ -129,7 +129,7 @@ export async function mountValley(stage, pois, onPick) {
       // مداخل المقابر: إطار وعتبة وعمق، مش مستطيل أسود
       [[-14, 6.6], [-6, 5.2], [3, 6], [12, 4.6]].forEach(([x, w], i) => {
         const d = recess(w, 5.4, 6, shade);
-        d.position.set(x, 4.6, -5 - i * .4);
+        d.position.set(x, 4.6, -8.5 - i * .4);
         scene.add(d);
       });
       // ممر رمل ودرجات
@@ -155,7 +155,7 @@ export async function mountHatshepsut(stage, pois, onPick) {
   return mount(stage, pois, onPick, {
     ...common, stone: '#EADCC0', sand: '#DFC89E',
     aria: 'مجسم ثلاثي الأبعاد لمعبد حتشبسوت، اسحب لتدوير المشهد',
-    camera: { target: [0, 12, 0], theta: 1.22, phi: 1.14, dist: 100, distMobile: 82 },
+    camera: { target: [0, 14, 0], theta: 1.22, phi: 1.16, dist: 116, distMobile: 92 },
     build({ THREE, scene, mats, column, blob, rock, recess }) {
       const { stone, warm, shade, dark } = mats;
       // الجرف ورا المعبد
