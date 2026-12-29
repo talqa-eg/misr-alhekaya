@@ -47,6 +47,13 @@ export async function mount(stage, pois, onPick, spec = {}) {
   const sandTex = canvasTex(256, 256, (ctx, w, h) => {
     ctx.fillStyle = spec.sand || '#DCC79C'; ctx.fillRect(0, 0, w, h);
     grain(ctx, w, h, 2400, .10);
+    for (let i = 0; i < 26; i++) {
+      const x = Math.random() * w, y = Math.random() * h, r = 18 + Math.random() * 60;
+      const g2 = ctx.createRadialGradient(x, y, 1, x, y, r);
+      g2.addColorStop(0, Math.random() > .5 ? 'rgba(178,150,104,.14)' : 'rgba(246,232,200,.16)');
+      g2.addColorStop(1, 'rgba(0,0,0,0)');
+      ctx.fillStyle = g2; ctx.beginPath(); ctx.arc(x, y, r, 0, 7); ctx.fill();
+    }
     for (let i = 0; i < 12; i++) {
       ctx.strokeStyle = 'rgba(160,135,92,.06)'; ctx.lineWidth = 1 + Math.random() * 2;
       ctx.beginPath(); ctx.moveTo(0, Math.random() * h);
@@ -93,16 +100,24 @@ export async function mount(stage, pois, onPick, spec = {}) {
   let theta = camDef.theta ?? 1.20, phi = camDef.phi ?? 1.25;
   let dist = aspect0 < 1.5 ? (camDef.distMobile ?? 66) : (camDef.dist ?? 88);
 
-  scene.add(new THREE.HemisphereLight(0xCFE8EC, 0xC2A87E, 1.05));
-  scene.add(new THREE.AmbientLight(0xFFF1D8, 0.30));
-  const sun = new THREE.DirectionalLight(0xFFE9C2, 1.85);
-  sun.position.set(34, 42, 26);
+  renderer.shadowMap.enabled = true;
+  renderer.shadowMap.type = THREE.PCFSoftShadowMap;
+  scene.add(new THREE.HemisphereLight(0xCFE8EC, 0xC2A87E, 0.78));
+  scene.add(new THREE.AmbientLight(0xFFF1D8, 0.22));
+  const sun = new THREE.DirectionalLight(0xFFDFAE, 2.05);
+  sun.position.set(58, 26, 40);
+  sun.castShadow = true;
+  sun.shadow.mapSize.set(1024, 1024);
+  sun.shadow.camera.near = 1; sun.shadow.camera.far = 320;
+  sun.shadow.camera.left = -110; sun.shadow.camera.right = 110;
+  sun.shadow.camera.top = 110; sun.shadow.camera.bottom = -110;
+  sun.shadow.bias = -0.0012; sun.shadow.normalBias = 0.6;
   scene.add(sun);
-  const fill = new THREE.DirectionalLight(0x9FC7D4, 0.30);
-  fill.position.set(-30, 14, -22);
+  const fill = new THREE.DirectionalLight(0x9FC7D4, 0.42);
+  fill.position.set(-40, 18, -30);
   scene.add(fill);
 
-  const waterMat = new THREE.MeshStandardMaterial({ map: waterTex, roughness: .45, metalness: .06 });
+  const waterMat = new THREE.MeshStandardMaterial({ map: waterTex, roughness: .16, metalness: .38, envMapIntensity: 1.1 });
   if (spec.water) {
     const water = new THREE.Mesh(new THREE.PlaneGeometry(900, 900, 1, 1), waterMat);
     water.rotation.x = -Math.PI / 2;
@@ -114,8 +129,35 @@ export async function mount(stage, pois, onPick, spec = {}) {
   const stoneMat = new THREE.MeshStandardMaterial({ map: stoneTex, roughness: .92, metalness: 0 });
   const stoneWarm = new THREE.MeshStandardMaterial({ map: stoneTex, color: spec.warm || 0xF6E8CA, roughness: .9, metalness: 0 });
   const stoneShade = new THREE.MeshStandardMaterial({ map: stoneTex, color: spec.shade || 0xC6AE86, roughness: .95, metalness: 0 });
-  const darkMat = new THREE.MeshStandardMaterial({ color: 0x4A4033, roughness: 1 });
-  const mats = { sand: sandMat, stone: stoneMat, warm: stoneWarm, shade: stoneShade, dark: darkMat };
+  const darkMat = new THREE.MeshStandardMaterial({ color: 0x2A2419, roughness: 1 });
+
+  const rockTex = canvasTex(256, 256, (ctx, w, h) => {
+    ctx.fillStyle = spec.rockBase || '#A98B63'; ctx.fillRect(0, 0, w, h);
+    for (let i = 0; i < 34; i++) {
+      const x = Math.random() * w, y = Math.random() * h, r = 12 + Math.random() * 46;
+      const g = ctx.createRadialGradient(x, y, 1, x, y, r);
+      const dark = Math.random() > .5;
+      g.addColorStop(0, dark ? 'rgba(96,74,48,.30)' : 'rgba(226,204,168,.28)');
+      g.addColorStop(1, 'rgba(0,0,0,0)');
+      ctx.fillStyle = g; ctx.beginPath(); ctx.arc(x, y, r, 0, 7); ctx.fill();
+    }
+    for (let i = 0; i < 26; i++) {
+      ctx.strokeStyle = 'rgba(74,56,34,' + (.10 + Math.random() * .16).toFixed(3) + ')';
+      ctx.lineWidth = .8 + Math.random() * 1.6;
+      ctx.beginPath();
+      let x = Math.random() * w, y = Math.random() * h;
+      ctx.moveTo(x, y);
+      for (let k = 0; k < 5; k++) { x += (Math.random() - .5) * 46; y += (Math.random() - .3) * 40; ctx.lineTo(x, y); }
+      ctx.stroke();
+    }
+    for (let y = 0; y < h; y += 26) { ctx.fillStyle = 'rgba(90,70,44,.10)'; ctx.fillRect(0, y, w, 1.5); }
+    grain(ctx, w, h, 3200, .13);
+  }, [3, 3]);
+
+  const rockMats = [0xD2B78C, 0xC6A87E, 0xDCC49B, 0xB69877].map(c =>
+    new THREE.MeshStandardMaterial({ map: rockTex, color: c, roughness: 1, metalness: 0, flatShading: true }));
+
+  const mats = { sand: sandMat, stone: stoneMat, warm: stoneWarm, shade: stoneShade, dark: darkMat, rock: rockMats[0] };
 
   function blob(x, z, w, d, y) {
     const m = new THREE.Mesh(new THREE.PlaneGeometry(w, d),
@@ -146,6 +188,60 @@ export async function mount(stage, pois, onPick, spec = {}) {
     (parent || scene).add(g);
     return g;
   }
+  // كتلة صخرية: جسم رئيسي + أكتاف مائلة + تنويع في لون الأوجه
+  function rock(x, z, w, h, d, opts = {}) {
+    const g = new THREE.Group();
+    const jitter = (geo, amt) => {
+      const p = geo.attributes.position;
+      for (let i = 0; i < p.count; i++) {
+        const bx = p.getX(i), by = p.getY(i), bz = p.getZ(i);
+        const n = Math.sin(bx * 1.7 + by * 2.3 + bz * 1.1) * .5 + Math.sin(by * 3.1 - bz * 1.9) * .5;
+        p.setXYZ(i, bx + n * amt, by + Math.cos(bx * 2.1 + bz * 1.3) * amt * .8, bz + n * amt);
+      }
+      geo.computeVertexNormals();
+      return geo;
+    };
+    const main = new THREE.Mesh(jitter(new THREE.BoxGeometry(w, h, d, 4, 4, 4), Math.min(w, h, d) * .06), rockMats[0]);
+    main.position.y = h / 2; g.add(main);
+    const shoulders = opts.shoulders ?? 2;
+    for (let i = 0; i < shoulders; i++) {
+      const sw = w * (.34 + Math.random() * .22), sh = h * (.5 + Math.random() * .38), sd = d * (.6 + Math.random() * .5);
+      const m = new THREE.Mesh(jitter(new THREE.BoxGeometry(sw, sh, sd, 3, 3, 3), Math.min(sw, sh, sd) * .07),
+        rockMats[1 + (i % 3)]);
+      const side = i % 2 ? 1 : -1;
+      m.position.set(side * w * (.42 + Math.random() * .12), sh / 2, (Math.random() - .5) * d * .5);
+      m.rotation.y = side * (.3 + Math.random() * .45);
+      m.rotation.z = side * .05;
+      g.add(m);
+    }
+    if (opts.back) {
+      const b = new THREE.Mesh(jitter(new THREE.BoxGeometry(w * 1.25, h * .7, d * .8, 3, 3, 3), Math.min(w, h) * .05), rockMats[3]);
+      b.position.set(0, h * .35, -d * .75); g.add(b);
+    }
+    g.position.set(x, opts.y ?? 1.2, z);
+    if (opts.rotY) g.rotation.y = opts.rotY;
+    scene.add(g);
+    return g;
+  }
+
+  // مدخل غاطس: إطار بارز + عتبة + عمق داكن
+  function recess(w, h, depth, mat) {
+    const g = new THREE.Group();
+    const frame = new THREE.Mesh(new THREE.BoxGeometry(w + 2.2, h + 1.6, 1.1), mat || stoneWarm);
+    frame.position.z = -.1; g.add(frame);
+    const inner = new THREE.Mesh(new THREE.BoxGeometry(w, h, depth),
+      new THREE.MeshStandardMaterial({ color: 0x1E1A14, roughness: 1 }));
+    inner.position.z = -depth / 2 - .45; g.add(inner);
+    const sill = new THREE.Mesh(new THREE.BoxGeometry(w + 1.4, .5, 2.2), stoneShade);
+    sill.position.set(0, -h / 2 - .1, .9); g.add(sill);
+    const lintel = new THREE.Mesh(new THREE.BoxGeometry(w + 2.8, .9, 1.6), mat || stoneWarm);
+    lintel.position.set(0, h / 2 + .9, .3); g.add(lintel);
+    const jambL = new THREE.Mesh(new THREE.BoxGeometry(.9, h + 1.2, 1.6), mat || stoneWarm);
+    jambL.position.set(-w / 2 - .8, 0, .3); g.add(jambL);
+    const jambR = jambL.clone(); jambR.position.x = w / 2 + .8; g.add(jambR);
+    return g;
+  }
+
   function palm(x, z, h, s) {
     const g = new THREE.Group();
     const trunk = new THREE.Mesh(new THREE.CylinderGeometry(.2 * s, .34 * s, h, 7),
@@ -175,7 +271,28 @@ export async function mount(stage, pois, onPick, spec = {}) {
     ground.rotation.x = -Math.PI / 2; ground.position.y = 1.2; scene.add(ground);
   }
 
-  if (spec.build) spec.build({ THREE, scene, mats, battered, column, blob, palm });
+  if (spec.build) spec.build({ THREE, scene, mats, battered, column, blob, palm, rock, recess });
+
+  // ظلال: كل جسم يلقي ويستقبل، والأرض والمية تستقبل بس
+  scene.traverse(o => {
+    if (!o.isMesh) return;
+    if (o.material && (o.material.fog === false)) return;
+    o.castShadow = true; o.receiveShadow = true;
+  });
+  scene.traverse(o => {
+    if (o.isMesh && o.material && o.material.transparent && o.material.map && o.material.map.image && o.material.map.image.width === 128) o.castShadow = false;
+  });
+
+  // انعكاس بسيط للمية من المشهد نفسه (مرة واحدة)
+  if (spec.water) {
+    const rt = new THREE.WebGLCubeRenderTarget(128);
+    const cc = new THREE.CubeCamera(0.5, 600, rt);
+    cc.position.set(0, 8, 0); scene.add(cc);
+    waterMat.visible = false;
+    cc.update(renderer, scene);
+    waterMat.visible = true;
+    waterMat.envMap = rt.texture; waterMat.needsUpdate = true;
+  }
 
   const labels = pois.map(p => {
     const node = document.createElement('button');

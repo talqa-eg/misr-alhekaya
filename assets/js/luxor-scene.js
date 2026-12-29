@@ -2,7 +2,7 @@
 const common = { ground: 'desert', water: false, stone: '#E9DBBA', warm: 0xF7EBCE, shade: 0xC7AF83, sand: '#DFC79B' };
 
 export async function mountKarnak(stage, pois, onPick) {
-  const { mount } = await import('./temple-scene.js?v=1');
+  const { mount } = await import('./temple-scene.js?v=2');
   return mount(stage, pois, onPick, {
     ...common,
     aria: 'مجسم ثلاثي الأبعاد للكرنك، اسحب لتدوير المشهد',
@@ -69,7 +69,7 @@ export async function mountKarnak(stage, pois, onPick) {
 }
 
 export async function mountLuxorTemple(stage, pois, onPick) {
-  const { mount } = await import('./temple-scene.js?v=1');
+  const { mount } = await import('./temple-scene.js?v=2');
   return mount(stage, pois, onPick, {
     ...common,
     aria: 'مجسم ثلاثي الأبعاد لمعبد الأقصر، اسحب لتدوير المشهد',
@@ -113,30 +113,24 @@ export async function mountLuxorTemple(stage, pois, onPick) {
 }
 
 export async function mountValley(stage, pois, onPick) {
-  const { mount } = await import('./temple-scene.js?v=1');
+  const { mount } = await import('./temple-scene.js?v=2');
   return mount(stage, pois, onPick, {
     ...common, stone: '#DCC39A', sand: '#D9BE92',
     aria: 'مجسم ثلاثي الأبعاد لوادي الملوك، اسحب لتدوير المشهد',
-    camera: { target: [0, 12, 0], theta: 1.24, phi: 1.24, dist: 118, distMobile: 92 },
-    build({ THREE, scene, mats, blob }) {
+    camera: { target: [0, 10, -2], theta: 1.24, phi: 1.12, dist: 104, distMobile: 84 },
+    build({ THREE, scene, mats, blob, rock, recess }) {
       const { stone, warm, shade, dark } = mats;
-      const rockMat = new THREE.MeshStandardMaterial({ color: 0xC7A472, roughness: 1 });
-      const rockMat2 = new THREE.MeshStandardMaterial({ color: 0xB8946A, roughness: 1 });
-      // الجبل: كتل صخرية مدرّجة ورا بعض
-      for (let i = 0; i < 7; i++) {
-        const w = 34 - i * 3.2, h = 26 + (i % 3) * 8;
-        const m = new THREE.Mesh(new THREE.BoxGeometry(w, h, 14), i % 2 ? rockMat : rockMat2);
-        m.position.set(-2 + (i % 2 ? 3 : -3), 1.2 + h / 2, -20 - i * 10);
-        m.rotation.y = (i % 2 ? .05 : -.04);
-        scene.add(m);
-      }
-      // مداخل المقابر في وش الجبل
-      const doors = [[-13, 6, 6], [-5, 4.4, 10], [4, 5, 8], [12, 4, 5]];
-      doors.forEach(([x, y, w], i) => {
-        const frame = new THREE.Mesh(new THREE.BoxGeometry(w + 2.4, 6, 1.4), shade);
-        frame.position.set(x, y + 3, -8 - i * .6); scene.add(frame);
-        const door = new THREE.Mesh(new THREE.BoxGeometry(w, 5, 1), dark);
-        door.position.set(x, y + 2.6, -7.2 - i * .6); scene.add(door);
+      // الجبل: كتل صخرية بأكتاف وزوايا مختلفة، مش حيطة واحدة
+      rock(0, -30, 96, 34, 26, { shoulders: 3, back: true, rockBase: '#A9855C' });
+      rock(-30, -18, 40, 22, 22, { shoulders: 2 });
+      rock(32, -20, 38, 24, 22, { shoulders: 2, rotY: .2 });
+      rock(-16, -12, 22, 9, 10, { shoulders: 1 });
+      rock(20, -13, 20, 8, 10, { shoulders: 1, rotY: -.18 });
+      // مداخل المقابر: إطار وعتبة وعمق، مش مستطيل أسود
+      [[-14, 6.6], [-6, 5.2], [3, 6], [12, 4.6]].forEach(([x, w], i) => {
+        const d = recess(w, 5.4, 6, shade);
+        d.position.set(x, 4.6, -5 - i * .4);
+        scene.add(d);
       });
       // ممر رمل ودرجات
       const path = new THREE.Mesh(new THREE.BoxGeometry(9, .3, 34), shade);
@@ -157,19 +151,17 @@ export async function mountValley(stage, pois, onPick) {
 }
 
 export async function mountHatshepsut(stage, pois, onPick) {
-  const { mount } = await import('./temple-scene.js?v=1');
+  const { mount } = await import('./temple-scene.js?v=2');
   return mount(stage, pois, onPick, {
     ...common, stone: '#EADCC0', sand: '#DFC89E',
     aria: 'مجسم ثلاثي الأبعاد لمعبد حتشبسوت، اسحب لتدوير المشهد',
-    camera: { target: [0, 13, 0], theta: 1.22, phi: 1.22, dist: 112, distMobile: 88 },
-    build({ THREE, scene, mats, column, blob }) {
+    camera: { target: [0, 12, 0], theta: 1.22, phi: 1.14, dist: 100, distMobile: 82 },
+    build({ THREE, scene, mats, column, blob, rock, recess }) {
       const { stone, warm, shade, dark } = mats;
-      const cliff = new THREE.MeshStandardMaterial({ color: 0xCBAE82, roughness: 1 });
       // الجرف ورا المعبد
-      for (let i = 0; i < 3; i++) {
-        const m = new THREE.Mesh(new THREE.BoxGeometry(96 - i * 10, 54 - i * 8, 20), cliff);
-        m.position.set(0, 1.2 + (54 - i * 8) / 2, -22 - i * 14); scene.add(m);
-      }
+      rock(0, -26, 104, 46, 24, { shoulders: 3, back: true, rockBase: '#B08A5E' });
+      rock(-38, -14, 34, 26, 20, { shoulders: 2, rotY: .28 });
+      rock(38, -16, 32, 28, 20, { shoulders: 2, rotY: -.3 });
       // تلات شرفات صلدة مدرّجة في وش الجبل
       const levels = [
         { w: 34, h: 6, d: 18, z: 6 },
@@ -195,6 +187,10 @@ export async function mountHatshepsut(stage, pois, onPick) {
           ramp.rotation.x = -.5; scene.add(ramp);
         }
       });
+      // المدخل في وسط الشرفة الأخيرة
+      const door = recess(4.4, 5.2, 5, warm);
+      door.position.set(0, 1.2 + 20 + 3.4, 4);
+      scene.add(door);
       // قدس الأقداس في الآخر
       const naos = new THREE.Mesh(new THREE.BoxGeometry(16, 8, 10), stone);
       naos.position.set(0, 1.2 + 4, -8); scene.add(naos);
