@@ -27,11 +27,11 @@ export const types = [
 
 export const sites = [
   { id:"giza", name:{ar:"أهرامات الجيزة وأبو الهول",en:"Giza pyramids and the Sphinx"}, gov:"giza", area:{ar:"الجيزة، هضبة الجيزة",en:"Giza plateau"}, era:"ancient", type:"pyramid", img:"giza-air",
-    why:{ar:"أكبر بناء حجري في العالم القديم، ومعاه أبو الهول ومعابد الوادي ومقابر النبلاء ومدينة العمال.",en:"The largest stone structure of the ancient world, with the Sphinx, valley temples, nobles' tombs and the workers' town."}, ready:false },
+    why:{ar:"أكبر بناء حجري في العالم القديم، ومعاه أبو الهول ومعابد الوادي ومقابر النبلاء ومدينة العمال.",en:"The largest stone structure of the ancient world, with the Sphinx, valley temples, nobles' tombs and the workers' town."}, ready:true },
   { id:"saqqara", name:{ar:"سقارة — هرم زوسر",en:"Saqqara — Step Pyramid of Djoser"}, gov:"giza", area:{ar:"الجيزة، سقارة",en:"Saqqara, Giza"}, era:"ancient", type:"pyramid", img:"djoser",
-    why:{ar:"أقدم هرم في مصر، بناه إمحوتب في عهد زوسر، وحواليه جبانة عمرها آلاف السنين.",en:"Egypt's oldest pyramid, built by Imhotep for Djoser, inside a cemetery used for millennia."}, ready:false },
+    why:{ar:"أقدم هرم في مصر، بناه إمحوتب في عهد زوسر، وحواليه جبانة عمرها آلاف السنين.",en:"Egypt's oldest pyramid, built by Imhotep for Djoser, inside a cemetery used for millennia."}, ready:true },
   { id:"memphis", name:{ar:"ممفيس (ميت رهينة)",en:"Memphis (Mit Rahina)"}, gov:"giza", area:{ar:"الجيزة، البدرشين",en:"Badrashin, Giza"}, era:"ancient", type:"city",
-    why:{ar:"أول عاصمة لمصر الموحدة، وفيها تمثال رمسيس الثاني الضخم.",en:"The first capital of unified Egypt, home to the colossal statue of Ramesses II."}, ready:false },
+    why:{ar:"أول عاصمة لمصر الموحدة، وفيها تمثال رمسيس الثاني الضخم.",en:"The first capital of unified Egypt, home to the colossal statue of Ramesses II."}, ready:true },
   { id:"karnak", name:{ar:"معبد الكرنك",en:"Karnak Temple"}, gov:"luxor", area:{ar:"الأقصر، الكرنك",en:"Karnak, Luxor"}, era:"ancient", type:"temple",
     why:{ar:"أكبر مجمع معابد في مصر، بنى فيه ملوك الدولة الحديثة على مدى قرون.",en:"Egypt's largest temple complex, built by New Kingdom kings over centuries."}, ready:false },
   { id:"luxor-temple", name:{ar:"معبد الأقصر",en:"Luxor Temple"}, gov:"luxor", area:{ar:"الأقصر، كورنيش النيل",en:"Luxor corniche"}, era:"ancient", type:"temple",
